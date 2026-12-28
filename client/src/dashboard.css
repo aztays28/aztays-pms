@@ -1,0 +1,545 @@
+/* ============================================================
+   Dashboard theme — cream/dark sidebar palette from reference
+   ============================================================ */
+
+:root {
+  --bg-page: #f4f0e6;
+  --bg-card: #ffffff;
+  --bg-sidebar: #141311;
+  --bg-sidebar-hover: #242220;
+
+  --text-primary: #1c1a16;
+  --text-muted: #8b8577;
+  --text-faint: #b5afa1;
+  --text-on-dark: #f4f0e6;
+  --text-on-dark-muted: #8f8b82;
+
+  --accent-green: #6fbf3f;
+  --accent-green-soft: #dff0d3;
+  --accent-green-text: #3f7d22;
+
+  --accent-clay: #d99a76;
+  --accent-clay-soft: #f5d8d2;
+
+  --border-soft: #ece7db;
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-card: 0 1px 2px rgba(28, 26, 22, 0.04), 0 8px 24px rgba(28, 26, 22, 0.05);
+
+  --font-display: "Poppins", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-page);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* ---------- App shell ---------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  width: 84px;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  color: var(--text-on-dark);
+  font-size: 26px;
+  margin-bottom: 32px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.sidebar-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-on-dark-muted);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-icon:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-on-dark);
+}
+
+.sidebar-icon.active {
+  background: var(--text-on-dark);
+  color: var(--bg-sidebar);
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.sidebar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-clay-soft);
+  color: #7a4a34;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Main column ---------- */
+
+.main-column {
+  flex: 1;
+  padding: 28px 36px 48px;
+  max-width: 1280px;
+}
+
+/* ---------- Header ---------- */
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.dash-header h1 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-header .logo-mark {
+  font-size: 22px;
+}
+
+.dash-header p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-width: 260px;
+  box-shadow: var(--shadow-card);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  width: 100%;
+  font-family: var(--font-body);
+}
+
+.search-box i {
+  color: var(--text-faint);
+}
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.icon-btn .badge-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-clay);
+  border: 1.5px solid var(--bg-card);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 6px 16px 6px 6px;
+  box-shadow: var(--shadow-card);
+}
+
+.user-chip .sidebar-avatar {
+  background: var(--accent-green-soft);
+  color: var(--accent-green-text);
+}
+
+.user-chip span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.stat-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: #5a4a2f;
+  flex-shrink: 0;
+}
+
+.stat-card-body span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.stat-card-body p {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 4px 0 2px;
+  line-height: 1;
+}
+
+.stat-card-body small {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.panel-header h2 {
+  margin-bottom: 0;
+}
+
+/* ---------- Two-column analytics row ---------- */
+
+.analytics-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 900px) {
+  .analytics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trend-panel .trend-headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.trend-panel .trend-value {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.trend-panel .trend-badge {
+  background: var(--accent-green-soft);
+  color: var(--accent-green-text);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.trend-chart-wrap {
+  margin-top: 10px;
+}
+
+.trend-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.trend-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.trend-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trend-legend .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ---------- Occupancy donut card (dark) ---------- */
+
+.occupancy-panel {
+  background: var(--bg-sidebar);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 22px 22px 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+}
+
+.occupancy-panel h2 {
+  color: var(--text-on-dark);
+  margin-bottom: 2px;
+}
+
+.occupancy-panel .occupancy-trend {
+  color: var(--accent-green);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 14px;
+}
+
+.donut-center-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--text-on-dark);
+}
+
+.donut-center-label {
+  font-size: 11px;
+  fill: var(--text-on-dark-muted);
+}
+
+.occupancy-split {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #2a2822;
+  padding: 14px 0;
+  margin: 0 -22px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.occupancy-split div {
+  display: flex;
+  flex-direction: column;
+}
+
+.occupancy-split .num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.occupancy-split .num.green {
+  color: var(--accent-green);
+}
+
+.occupancy-split .lbl {
+  font-size: 11px;
+  color: var(--text-on-dark-muted);
+}
+
+/* ---------- Tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  font-weight: 600;
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+tbody td {
+  padding: 13px 10px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-primary);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px 10px !important;
+}
+
+/* ---------- Filters / date picker ---------- */
+
+.filters label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filters .react-datepicker-wrapper input {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.react-datepicker {
+  font-family: var(--font-body) !important;
+  border-color: var(--border-soft) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+
+.react-datepicker__header {
+  background: var(--bg-page) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__day--keyboard-selected {
+  background: var(--accent-green) !important;
+  color: #fff !important;
+}
+
+.react-datepicker__day--in-selecting-range {
+  background: var(--accent-green-soft) !important;
+  color: var(--accent-green-text) !important;
+}
