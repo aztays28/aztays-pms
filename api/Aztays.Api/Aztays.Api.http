@@ -1,0 +1,4 @@
+@host = http://localhost:5080
+
+### Is the API running and connected to SQL Server?
+GET {{host}}/api/health
